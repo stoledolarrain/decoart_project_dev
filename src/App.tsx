@@ -54,7 +54,7 @@ const MainContent: React.FC = () => {
   useScrollReveal(catalogRef, [currentView, filteredProducts]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 font-sans">
+    <div className="min-h-screen flex flex-col bg-slate-50 font-sans overflow-x-clip">
       {/* Global Header */}
       <Header
         onSearchChange={setSearchQuery}

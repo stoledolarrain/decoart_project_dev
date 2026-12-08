@@ -190,7 +190,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             title="Agregar directamente al carrito"
           >
             <ShoppingBag className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Agregar</span>
+            <span>Agregar</span>
           </button>
         </div>
       </div>

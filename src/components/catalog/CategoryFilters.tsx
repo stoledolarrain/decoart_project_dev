@@ -39,16 +39,16 @@ export const CategoryFilters: React.FC<CategoryFiltersProps> = ({
   };
 
   return (
-    <div id="catalogo" className="mb-6">
+    <div id="catalogo" className="mb-5 sm:mb-6 scroll-mt-24">
       {/* Botones de categoría centrados (pasan a varias filas si no caben) */}
-      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pb-2">
+      <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-3 pb-2">
         {CATEGORIES.map((cat) => {
           const isSelected = selectedCategory === cat.id;
           return (
             <button
               key={cat.id}
               onClick={() => onSelectCategory(cat.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
+              className={`flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
                 isSelected
                   ? "bg-deco-pink text-white shadow-md shadow-pink-200"
                   : "bg-white text-slate-700 border border-slate-200 hover:border-pink-300 hover:bg-pink-50/50"

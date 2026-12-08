@@ -109,7 +109,7 @@ const ProductDetailContent: React.FC<{
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
       {/* Backdrop */}
       <div
         onClick={onClose}
@@ -117,7 +117,7 @@ const ProductDetailContent: React.FC<{
       />
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden z-10 border border-slate-100 my-8 animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-4xl bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden z-10 border border-slate-100 my-4 sm:my-8 animate-in fade-in zoom-in-95 duration-200">
         {/* Close Button */}
         <button
           onClick={onClose}
@@ -185,7 +185,7 @@ const ProductDetailContent: React.FC<{
           </div>
 
           {/* Right Column: Information & Customization Form */}
-          <div className="p-6 sm:p-8 flex flex-col justify-between max-h-[85vh] overflow-y-auto">
+          <div className="p-5 sm:p-8 flex flex-col justify-between md:max-h-[85vh] md:overflow-y-auto">
             <div>
               {/* Category & Rating */}
               <div className="flex items-center justify-between text-xs mb-2">

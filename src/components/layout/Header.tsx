@@ -44,13 +44,13 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Contenedor principal del header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5">
-        <div className="flex items-center justify-between gap-3 sm:gap-6">
+        <div className="flex items-center justify-between gap-2 sm:gap-4 lg:gap-6">
           {/* Logo y marca */}
           <div
             onClick={() => setCurrentView("catalog")}
-            className="flex items-center gap-2.5 cursor-pointer select-none group flex-shrink-0"
+            className="flex items-center gap-2 sm:gap-2.5 cursor-pointer select-none group flex-shrink-0"
           >
-            <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-deco-pink shadow-md group-hover:scale-105 transition-transform">
+            <div className="relative w-10 h-10 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-deco-pink shadow-md group-hover:scale-105 transition-transform">
               <img
                 src="/resources/logo_1.jpg"
                 alt="DecoArt Logo"
@@ -59,10 +59,10 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-slate-900 group-hover:text-deco-pink transition-colors">
+                <span className="font-extrabold text-lg sm:text-2xl tracking-tight text-slate-900 group-hover:text-deco-pink transition-colors">
                   Deco<span className="text-deco-pink">Art</span>
                 </span>
-                <span className="bg-deco-yellow text-slate-900 text-[10px] font-bold px-1.5 py-0.5 rounded">
+                <span className="bg-deco-yellow text-slate-900 text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded">
                   STORE
                 </span>
               </div>
@@ -136,11 +136,11 @@ export const Header: React.FC<HeaderProps> = ({
           </form>
 
           {/* Acciones: Bouquet personalizado, cuenta, carrito */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* Botón Bouquet Personalizado */}
+          <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
+            {/* Botón Bouquet Personalizado (en móvil va en el menú y en el banner) */}
             <button
               onClick={() => setCurrentView("custom-bouquet")}
-              className={`px-3 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all shadow-sm ${
+              className={`hidden sm:flex px-3 py-2 rounded-xl text-xs sm:text-sm font-bold items-center gap-1.5 transition-all shadow-sm ${
                 currentView === "custom-bouquet"
                   ? "bg-deco-pink text-white shadow-pink-200"
                   : "bg-deco-pink-50 text-deco-pink-700 border border-pink-200 hover:border-deco-pink hover:bg-deco-pink-100"
@@ -149,8 +149,8 @@ export const Header: React.FC<HeaderProps> = ({
               <Sparkles
                 className={`w-4 h-4 ${currentView === "custom-bouquet" ? "text-deco-yellow" : "text-deco-pink"}`}
               />
-              <span className="hidden sm:inline">Bouquet</span> Personalizado
-              <span className="bg-deco-yellow text-slate-900 text-[9px] px-1.5 py-0.5 rounded-full font-extrabold uppercase ml-1 shadow-sm">
+              <span className="hidden lg:inline">Bouquet</span> Personalizado
+              <span className="hidden xl:inline-block bg-deco-yellow text-slate-900 text-[9px] px-1.5 py-0.5 rounded-full font-extrabold uppercase ml-1 shadow-sm">
                 A tu gusto
               </span>
             </button>
@@ -208,6 +208,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden p-2 text-slate-600 hover:text-deco-pink rounded-lg"
+              aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
             >
               {mobileMenuOpen ? (
                 <X className="w-6 h-6" />
@@ -222,21 +223,37 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="mt-2.5 md:hidden">
           <form
             onSubmit={handleSearch}
-            className="flex items-center border border-slate-300 rounded-xl overflow-hidden shadow-sm"
+            className="flex items-center border border-slate-300 focus-within:border-deco-pink rounded-xl overflow-hidden shadow-sm transition-colors"
           >
-            <input
-              type="text"
-              placeholder="Buscar bouquets..."
-              value={searchQuery}
-              onChange={(e) => {
-                setSearchQuery(e.target.value);
-                onSearchChange(e.target.value);
-              }}
-              className="w-full py-2 px-3 text-sm text-slate-800 outline-none"
-            />
+            <div className="relative flex-1 flex items-center">
+              <input
+                type="text"
+                placeholder="Buscar bouquets..."
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  onSearchChange(e.target.value);
+                }}
+                className="w-full py-2 px-3 text-sm text-slate-800 outline-none placeholder:text-slate-400"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    onSearchChange("");
+                  }}
+                  className="mr-2 text-slate-400 hover:text-slate-600 p-1 rounded-full hover:bg-slate-100"
+                  aria-label="Limpiar búsqueda"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
             <button
               type="submit"
-              className="bg-deco-pink text-white px-3.5 py-2"
+              className="bg-deco-pink text-white px-3.5 py-2.5"
+              aria-label="Buscar"
             >
               <Search className="w-4 h-4" />
             </button>

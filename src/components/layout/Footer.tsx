@@ -61,7 +61,7 @@ export const Footer: React.FC = () => {
               personalizados a tu gusto, con envío express en Santa Cruz de la
               Sierra. Compra 24/7 en 3 minutos sin cotizar.
             </p>
-            <div className="flex items-center gap-3 text-xs text-slate-300">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-slate-300">
               <span className="flex items-center gap-1 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-lg">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Compra
                 Segura
@@ -231,7 +231,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Créditos */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left text-xs text-slate-500 gap-3">
           <div>
             © 2026 DecoArt - Todos los derechos reservados. Santa Cruz de la
             Sierra, Bolivia.
